@@ -12,6 +12,8 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -25,6 +27,9 @@ EOT
     region                 = optional(string)
     tags                   = optional(map(string))
     tags_all               = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

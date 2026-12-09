@@ -11,5 +11,12 @@ resource "aws_macie2_custom_data_identifier" "macie2_custom_data_identifiers" {
   region                 = each.value.region
   tags                   = each.value.tags
   tags_all               = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
